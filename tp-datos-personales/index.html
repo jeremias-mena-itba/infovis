@@ -12,8 +12,8 @@
       --negro:#121212; --verde:#1ed760; --verde-oscuro:#025940;
       --rojo:#F22248; --violeta:#3805F2; --celeste:#50A7F2;
       --amarillo:#F2D22E; --naranja:#F25835; --rosa:#F277A4;
-      --fondo:#F3F4F6; --linea:rgba(18,18,18,.1); --suave:rgba(18,18,18,.62);
-      --blanco:#ffffff;
+      --fondo:#F3F4F6; --blanco:#ffffff;
+      --linea:rgba(18,18,18,.1); --suave:rgba(18,18,18,.62);
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
@@ -165,7 +165,7 @@
       <p class="resp">Fue una pelea de dos: AC/DC lideró hasta mayo, Red Hot Chili Peppers lo pasó en junio y el año cerró con la banda de los Chili Peppers arriba por solo 66 minutos.</p>
       <ul>
         <li>En octubre estuvieron casi empatados (1.730 contra 1.728 minutos), y en noviembre AC/DC volvió a ponerse primero.</li>
-        <li>Patricio Rey entró al top 4 en octubre y pasó al tercer puesto a mediados de este mes.</li>
+        <li>Patricio Rey entró al top 4 en octubre y pasó al tercer puesto a mediado de del mes.</li>
         <li>Callejeros apareció recién en diciembre y superó a Linkin Park para quedar cuarto.</li>
       </ul>
     </div>
@@ -220,31 +220,23 @@
         </object>
       </div>
       <script type='text/javascript'>
-        (function () {
-          var ALTO = 620; // mismo alto máximo que en Tableau (Dashboard → Tamaño). Si sobra o falta espacio, ajustá de a 20–30 px.
-
-          var divElement = document.getElementById('viz1796849945289');
-          var vizElement = divElement.getElementsByTagName('object')[0];
-
-          vizElement.style.width = '100%';
-          vizElement.style.height = ALTO + 'px';
-          vizElement.style.minHeight = '0';
-          vizElement.style.maxHeight = 'none';
-
-          var scriptElement = document.createElement('script');
-          scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
-          vizElement.parentNode.insertBefore(scriptElement, vizElement);
-        })();
+        var divElement = document.getElementById('viz1796849945289'); 
+        var vizElement = divElement.getElementsByTagName('object')[0]; 
+        if ( divElement.offsetWidth > 800 ) { vizElement.style.width='1020px';vizElement.style.minHeight='227px';vizElement.style.maxHeight='527px';vizElement.style.height=(divElement.offsetWidth*0.75)+'px';} 
+        else if ( divElement.offsetWidth > 500 ) { vizElement.style.width='1020px';vizElement.style.minHeight='227px';vizElement.style.maxHeight='527px';vizElement.style.height=(divElement.offsetWidth*0.75)+'px';} 
+        else { vizElement.style.width='100%';vizElement.style.height='727px';}var scriptElement = document.createElement('script'); 
+        scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    
+        vizElement.parentNode.insertBefore(scriptElement, vizElement);        
       </script>
     </div>
 
     <div class="concl">
-      <p class="resp">Escucho más al mediodía y a la noche, y el viernes es el día más intenso; salteo menos los lunes y más los martes y jueves.</p>
+      <p class="resp">Escucho más a media mañana (de 9 a 11 h) y por la tarde, y el viernes es el día más intenso; salteo menos los lunes y más los martes.</p>
       <ul>
-        <li>Entre las 12 y las 14 h se concentra casi un tercio de todo el tiempo escuchado (más de 12.500 minutos).</li>
-        <li>La segunda franja fuerte va de las 17 a las 22 h, y casi no escucho entre las 6 y las 10 h.</li>
-        <li>El viernes suma 7.228 minutos; el domingo, 4.747. El momento más intenso de la semana es el miércoles a las 12 h.</li>
-        <li>Los lunes salteo el 21 % de las canciones; los martes y jueves, el 28 %.</li>
+        <li>De 9 a 11 h se concentra casi un tercio de todo el tiempo escuchado (más de 12.500 minutos), y el miércoles a las 9 h es el momento más intenso de la semana.</li>
+        <li>Hay una pausa a las 12 y 13 h y una segunda franja fuerte de 14 a 19 h; entre las 3 y las 7 h casi no escucho.</li>
+        <li>El viernes suma 7.099 minutos; el domingo, 3.945.</li>
+        <li>Los lunes salteo el 21 % de las canciones y los martes el 28 %. Por hora, salteo menos a las 10 h (19 %) y más a las 21 h (34 %).</li>
       </ul>
       <p class="nota">Las horas con pocas reproducciones muestran porcentajes de salteo extremos: conviene leerlos con cautela.</p>
     </div>
@@ -253,7 +245,6 @@
 </main>
 
 <footer>Fuente: historial personal de reproducciones de Spotify, 2025.</footer>
-<footer>Mena, Jeremías. Especialización en Ciencia de Datos, ITBA</footer>  
 
 </body>
 </html>
