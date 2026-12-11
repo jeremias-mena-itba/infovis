@@ -13,6 +13,7 @@
       --rojo:#F22248; --violeta:#3805F2; --celeste:#50A7F2;
       --amarillo:#F2D22E; --naranja:#F25835; --rosa:#F277A4;
       --fondo:#F3F4F6; --linea:rgba(18,18,18,.1); --suave:rgba(18,18,18,.62);
+      --blanco:#ffffff;
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
@@ -26,7 +27,7 @@
     .hero p.lede{max-width:34rem;color:rgba(255,255,255,.75);margin:1rem 0 0}
     .stats{display:flex;flex-wrap:wrap;gap:.6rem 2rem;margin:1.75rem 0 0;padding:0;list-style:none}
     .stats li{font-size:.95rem;color:rgba(255,255,255,.7)}
-    .stats b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.6rem;color:var(--verde);font-weight:800;line-height:1.1}
+    .stats b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.6rem;color:var(--blanco);font-weight:800;line-height:1.1}
     .eq{display:flex;align-items:flex-end;gap:5px;height:110px;justify-self:start}
     .eq span{width:9px;height:calc(var(--h)*1px);background:var(--c);border-radius:4px 4px 0 0}
     .franja{height:6px;background:linear-gradient(90deg,var(--verde) 0 14%,var(--celeste) 14% 28%,var(--violeta) 28% 42%,var(--rojo) 42% 56%,var(--naranja) 56% 70%,var(--amarillo) 70% 84%,var(--rosa) 84% 100%)}
@@ -77,7 +78,7 @@
       <div>
         <h1>🎧 Un año por mi Spotify</h1>
         <p class="lede">Cuatro preguntas sobre lo que escuché en 2025, respondidas con cuatro herramientas de visualización distintas.</p>
-        <ul>
+        <ul class="stats">
           <li><b>13.662</b>reproducciones</li>
           <li><b>667 h</b>de música</li>
           <li><b>1 de cada 4</b>canciones salteada</li>
