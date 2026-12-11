@@ -202,6 +202,13 @@
       <h2>¿En qué momentos de la semana y del día escucho más, y en cuáles salteo más?</h2>
     </div>
 
+ <!-- 4. TABLEAU -->
+  <section class="q" style="--acc:#F25835;--accfg:#121212">
+    <div class="q-head">
+      <span class="tool"><span aria-hidden="true">🕐</span> Tableau</span>
+      <h2>¿En qué momentos de la semana y del día escucho más, y en cuáles salteo más?</h2>
+    </div>
+
     <div class="chart">
       <div class='tableauPlaceholder' id='viz1796849945289' style='position: relative'>
         <noscript>
@@ -220,15 +227,24 @@
         </object>
       </div>
       <script type='text/javascript'>
-        var divElement = document.getElementById('viz1796849945289'); 
-        var vizElement = divElement.getElementsByTagName('object')[0]; 
-        if ( divElement.offsetWidth > 800 ) { vizElement.style.width='1020px';vizElement.style.minHeight='227px';vizElement.style.maxHeight='527px';vizElement.style.height=(divElement.offsetWidth*0.75)+'px';} 
-        else if ( divElement.offsetWidth > 500 ) { vizElement.style.width='1020px';vizElement.style.minHeight='227px';vizElement.style.maxHeight='527px';vizElement.style.height=(divElement.offsetWidth*0.75)+'px';} 
-        else { vizElement.style.width='100%';vizElement.style.height='727px';}var scriptElement = document.createElement('script'); 
-        scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    
-        vizElement.parentNode.insertBefore(scriptElement, vizElement);        
+        (function () {
+          var ALTO = 620; // mismo alto máximo que en Tableau (Dashboard → Tamaño). Si sobra o falta espacio, ajustá de a 20–30 px.
+
+          var divElement = document.getElementById('viz1796849945289');
+          var vizElement = divElement.getElementsByTagName('object')[0];
+
+          vizElement.style.width = '100%';
+          vizElement.style.height = ALTO + 'px';
+          vizElement.style.minHeight = '0';
+          vizElement.style.maxHeight = 'none';
+
+          var scriptElement = document.createElement('script');
+          scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+          vizElement.parentNode.insertBefore(scriptElement, vizElement);
+        })();
       </script>
     </div>
+
 
     <div class="concl">
       <p class="resp">Escucho más a media mañana (de 9 a 11 h) y por la tarde, y el viernes es el día más intenso; salteo menos los lunes y más los martes.</p>
@@ -245,6 +261,7 @@
 </main>
 
 <footer>Fuente: historial personal de reproducciones de Spotify, 2025.</footer>
+<footer>Mena, Jeremías - Especialización en Ciencia de Datos, ITBA</footer>
 
 </body>
 </html>
