@@ -164,7 +164,7 @@
       <p class="resp">Fue una pelea de dos: AC/DC lideró hasta mayo, Red Hot Chili Peppers lo pasó en junio y el año cerró con la banda de los Chili Peppers arriba por solo 66 minutos.</p>
       <ul>
         <li>En octubre estuvieron casi empatados (1.730 contra 1.728 minutos), y en noviembre AC/DC volvió a ponerse primero.</li>
-        <li>Patricio Rey entró al top 4 en octubre y pasó al tercer puesto a mediados del mes.</li>
+        <li>Patricio Rey entró al top 4 en octubre y pasó al tercer puesto a mediados de este mes.</li>
         <li>Callejeros apareció recién en diciembre y superó a Linkin Park para quedar cuarto.</li>
       </ul>
     </div>
@@ -219,13 +219,21 @@
         </object>
       </div>
       <script type='text/javascript'>
-        var divElement = document.getElementById('viz1796849945289'); 
-        var vizElement = divElement.getElementsByTagName('object')[0]; 
-        if ( divElement.offsetWidth > 800 ) { vizElement.style.width='1020px';vizElement.style.minHeight='227px';vizElement.style.maxHeight='527px';vizElement.style.height=(divElement.offsetWidth*0.75)+'px';} 
-        else if ( divElement.offsetWidth > 500 ) { vizElement.style.width='1020px';vizElement.style.minHeight='227px';vizElement.style.maxHeight='527px';vizElement.style.height=(divElement.offsetWidth*0.75)+'px';} 
-        else { vizElement.style.width='100%';vizElement.style.height='727px';}var scriptElement = document.createElement('script'); 
-        scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    
-        vizElement.parentNode.insertBefore(scriptElement, vizElement);        
+        (function () {
+          var ALTO = 620; // mismo alto máximo que en Tableau (Dashboard → Tamaño). Si sobra o falta espacio, ajustá de a 20–30 px.
+
+          var divElement = document.getElementById('viz1796849945289');
+          var vizElement = divElement.getElementsByTagName('object')[0];
+
+          vizElement.style.width = '100%';
+          vizElement.style.height = ALTO + 'px';
+          vizElement.style.minHeight = '0';
+          vizElement.style.maxHeight = 'none';
+
+          var scriptElement = document.createElement('script');
+          scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+          vizElement.parentNode.insertBefore(scriptElement, vizElement);
+        })();
       </script>
     </div>
 
@@ -244,6 +252,7 @@
 </main>
 
 <footer>Fuente: historial personal de reproducciones de Spotify, 2025.</footer>
+<footer>Mena, Jeremías. Especialización en Ciencia de Datos, ITBA</footer>  
 
 </body>
 </html>
