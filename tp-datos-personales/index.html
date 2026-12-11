@@ -165,7 +165,7 @@
       <p class="resp">Fue una pelea de dos: AC/DC lideró hasta mayo, Red Hot Chili Peppers lo pasó en junio y el año cerró con la banda de los Chili Peppers arriba por solo 66 minutos.</p>
       <ul>
         <li>En octubre estuvieron casi empatados (1.730 contra 1.728 minutos), y en noviembre AC/DC volvió a ponerse primero.</li>
-        <li>Patricio Rey entró al top 4 en octubre y pasó al tercer puesto a mediado de del mes.</li>
+        <li>Patricio Rey entró al top 4 en octubre y pasó al tercer puesto a mediados del mes.</li>
         <li>Callejeros apareció recién en diciembre y superó a Linkin Park para quedar cuarto.</li>
       </ul>
     </div>
@@ -202,13 +202,6 @@
       <h2>¿En qué momentos de la semana y del día escucho más, y en cuáles salteo más?</h2>
     </div>
 
- <!-- 4. TABLEAU -->
-  <section class="q" style="--acc:#F25835;--accfg:#121212">
-    <div class="q-head">
-      <span class="tool"><span aria-hidden="true">🕐</span> Tableau</span>
-      <h2>¿En qué momentos de la semana y del día escucho más, y en cuáles salteo más?</h2>
-    </div>
-
     <div class="chart">
       <div class='tableauPlaceholder' id='viz1796849945289' style='position: relative'>
         <noscript>
@@ -228,13 +221,15 @@
       </div>
       <script type='text/javascript'>
         (function () {
-          var ALTO = 440;
+          var ALTO_DASHBOARD = 440;
+          var ALTO_TOOLBAR = 30;
 
           var divElement = document.getElementById('viz1796849945289');
           var vizElement = divElement.getElementsByTagName('object')[0];
 
           vizElement.style.width = '100%';
-          vizElement.style.height = ALTO + 'px';
+          vizElement.style.maxWidth = '1359px';
+          vizElement.style.height = (ALTO_DASHBOARD + ALTO_TOOLBAR) + 'px';
           vizElement.style.minHeight = '0';
           vizElement.style.maxHeight = 'none';
 
@@ -244,7 +239,6 @@
         })();
       </script>
     </div>
-
 
     <div class="concl">
       <p class="resp">Escucho más a media mañana (de 9 a 11 h) y por la tarde, y el viernes es el día más intenso; salteo menos los lunes y más los martes.</p>
