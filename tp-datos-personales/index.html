@@ -42,7 +42,8 @@
     .chart{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:clamp(.75rem,2vw,1.5rem);overflow-x:auto}
     .chart object[type="image/svg+xml"]{display:block;width:100%;aspect-ratio:16/10;min-height:380px}
     .chart object[type="image/svg+xml"] img{width:100%;height:auto}
-    .tableauPlaceholder{text-align:center}
+    .tableauPlaceholder{text-align:center;width:100%}
+    .tableauPlaceholder object.tableauViz{display:block;margin:0 auto}
     .flourish-fallback{font-size:.75rem;overflow-wrap:anywhere;color:var(--suave)}
     .flourish-fallback a{color:var(--suave)}
 
@@ -219,13 +220,35 @@
         </object>
       </div>
       <script type='text/javascript'>
-        var divElement = document.getElementById('viz1796849945289'); 
-        var vizElement = divElement.getElementsByTagName('object')[0]; 
-        if ( divElement.offsetWidth > 800 ) { vizElement.style.width='1020px';vizElement.style.minHeight='227px';vizElement.style.maxHeight='527px';vizElement.style.height=(divElement.offsetWidth*0.75)+'px';} 
-        else if ( divElement.offsetWidth > 500 ) { vizElement.style.width='1020px';vizElement.style.minHeight='227px';vizElement.style.maxHeight='527px';vizElement.style.height=(divElement.offsetWidth*0.75)+'px';} 
-        else { vizElement.style.width='100%';vizElement.style.height='727px';}var scriptElement = document.createElement('script'); 
-        scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    
-        vizElement.parentNode.insertBefore(scriptElement, vizElement);        
+        (function () {
+          // Proporción alto/ancho del dashboard en Tableau (ej.: 1000 x 450 = 0.45).
+          // Si sigue sobrando o faltando espacio, ajustá solo este valor.
+          var PROPORCION = 0.45;
+          var ALTO_MOVIL = 727; // alto fijo para pantallas angostas (< 500 px)
+
+          var divElement = document.getElementById('viz1796849945289');
+          var vizElement = divElement.getElementsByTagName('object')[0];
+
+          function ajustar() {
+            var ancho = divElement.offsetWidth;
+            vizElement.style.width = '100%';
+            vizElement.style.minHeight = '0';
+            vizElement.style.maxHeight = 'none';
+            vizElement.style.height = (ancho < 500 ? ALTO_MOVIL : Math.round(ancho * PROPORCION)) + 'px';
+          }
+
+          ajustar();
+
+          var scriptElement = document.createElement('script');
+          scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+          vizElement.parentNode.insertBefore(scriptElement, vizElement);
+
+          var t;
+          window.addEventListener('resize', function () {
+            clearTimeout(t);
+            t = setTimeout(ajustar, 150);
+          });
+        })();
       </script>
     </div>
 
